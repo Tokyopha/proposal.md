@@ -13,6 +13,14 @@ title_font = pygame.font.SysFont("comicsansms", 42)
 button_font = pygame.font.SysFont("comicsansms", 36)
 
 game_state = "animal"
+
+animal_buttons = {
+    "Cat": pygame.Rect(100, 390, 260, 120),
+    "Dog": pygame.Rect(440, 390, 260, 120),
+    "Bunny": pygame.Rect(100, 550, 260, 120)
+}
+
+selected_animal = None
  
 running = True
 
@@ -22,13 +30,16 @@ while running:
             running = False
 
     if event.type == pygame.MOUSEBUTTONDOWN:
-        if button.collidepoint(event.pos):
-            print("Button clicked")
+        if game_state == "animal":
+            for animal, button in animal_buttons.items():
+                if button.collidepoint(event.pos):
+                    selected_animal = animal
+                    game_state = "accessories"
 
-    screen.fill((30,30,30))
-    pygame.draw.rect(screen, button_color,button)
-    screen.blit(text,(button.centerx - text.get_width() // 2,
-                      button.centery - text.get_height() // 2))
+    screen.fill((black))
+
+
+    pygame.draw.rect(screen, white, (40, 30, 720, 740), 3)
 
     pygame.display.flip()
 pygame.quit()
