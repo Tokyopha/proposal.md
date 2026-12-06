@@ -40,11 +40,27 @@ while running:
             running = False
 
         if event.type == pygame.MOUSEBUTTONDOWN:
+
+
             if game_state == "animal":
              for animal, button in animal_buttons.items():
                 if button.collidepoint(event.pos):
                     selected_animal = animal
                     game_state = "accessories"
+
+            elif game_state == "accessories":
+                for accessory, button in accessory_buttons.items():
+                    if button.collidepoint(event.pos):
+                        if accessory in selected_accessories:
+                            selected_accessories.remove(accessory)
+                
+                        else:
+                            if accessory == "Bow":
+                            selected_accessories.remove("Hat") if "Hat" in selected_accessories else None
+                
+                            elif accessory == "Hat":
+                            selected_accessories.remove("Bow") if "Bow" in selected_accessories else None
+                            selected_accessories.append(accessory)
 
     screen.fill((black))
     pygame.draw.rect(screen, white, (40, 30, 720, 740), 3)
@@ -80,6 +96,8 @@ while running:
             message,
             (400 - message.get_width() // 2, 300)
         )
+
+    
 
     pygame.display.flip()
 
