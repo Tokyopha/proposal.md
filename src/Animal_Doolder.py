@@ -4,11 +4,16 @@ pygame.init()
 
 screen = pygame.display.set_mode((800,800))
 pygame.display.set_caption("Animal Doolder")
-button = pygame.Rect(300, 350, 200, 75)
-button_color = (100, 150, 200)
-font = pygame.font.Font(None,36)
-text = font.render("button test", True, (255,255,255))
 
+
+black = (0,0,0)
+white = (255, 255, 255)
+
+title_font = pygame.font.SysFont("comicsansms", 42)
+button_font = pygame.font.SysFont("comicsansms", 36)
+
+game_state = "animal"
+ 
 running = True
 
 while running:
