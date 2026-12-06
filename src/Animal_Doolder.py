@@ -32,7 +32,7 @@ accessory_buttons = {
 
 selected_accessories = []
 
-continue_button = pygame.Rect(270, 700, 260, 70)
+continue_button = pygame.Rect(310, 700, 180, 50)
 running = True
 
 while running:
@@ -123,8 +123,8 @@ while running:
         pygame.draw.rect(
             screen, white, continue_button, border_radius = 25
         )
-        
-        continue_text = button_font.render("Continue", True, black)
+
+        continue_text = pygame.font.SysFont("comicsansms", 26).render ("Continue", True, black)
         screen.blit(
             continue_text,
             (continue_button.centerx - continue_text.get_width() //2,
