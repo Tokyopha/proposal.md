@@ -17,7 +17,8 @@ game_state = "animal"
 animal_buttons = {
     "Cat": pygame.Rect(100, 390, 260, 120),
     "Dog": pygame.Rect(440, 390, 260, 120),
-    "Bunny": pygame.Rect(100, 550, 260, 120)
+    "Bunny": pygame.Rect(100, 550, 260, 120),
+    "Fish": pygame.Rect(440, 550, 260, 120)
 }
 
 selected_animal = None
@@ -29,17 +30,48 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-    if event.type == pygame.MOUSEBUTTONDOWN:
-        if game_state == "animal":
-            for animal, button in animal_buttons.items():
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            if game_state == "animal":
+             for animal, button in animal_buttons.items():
                 if button.collidepoint(event.pos):
                     selected_animal = animal
                     game_state = "accessories"
 
     screen.fill((black))
-
-
     pygame.draw.rect(screen, white, (40, 30, 720, 740), 3)
 
+    if game_state == "animal":
+        title = title_font.render("Hello Friend!", True, white)
+        screen.blit(title,(400 - title.get_width() // 2, 100))
+
+        subtitle = title_font.render(
+            "What would you like to doodle?", True, white
+        )
+        screen.blit(subtitle, (400 - subtitle.get_width() // 2, 200))
+
+        for animal, button in animal_buttons.items():
+            pygame.draw.rect(
+                screen, white, button, border_radius = 35
+            )
+
+            text = button_font.render(animal, True, black)
+
+            screen.blit(
+                text,
+                (button.centerx - text.get_width() // 2,
+                 button.centery - text.get_height() // 2)
+            )
+    elif game_state == "accessories":
+
+        message = title_font.render(
+            f"Any accrssories for your {selected_animal}?", True, white
+        )
+
+        screen.blit(
+            message,
+            (400 - message.get_width() // 2, 300)
+        )
+
     pygame.display.flip()
+
 pygame.quit()
