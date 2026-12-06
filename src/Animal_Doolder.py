@@ -31,7 +31,8 @@ accessory_buttons = {
 }
 
 selected_accessories = []
- 
+
+continue_button = pygame.Rect(270, 700, 260, 70)
 running = True
 
 while running:
@@ -49,6 +50,9 @@ while running:
                     game_state = "accessories"
 
             elif game_state == "accessories":
+
+                if continue_button.collidepoint(event.pos):
+                    game_state = "color"
                 for accessory, button in accessory_buttons.items():
                     if button.collidepoint(event.pos):
 
@@ -116,6 +120,27 @@ while running:
                 (button.centerx - text.get_width() // 2,
                  button.centery - text.get_height() // 2)
             )
+        pygame.draw.rect(
+            screen, white, continue_button, border_radius = 25
+        )
+        
+        continue_text = button_font.render("Continue", True, black)
+        screen.blit(
+            continue_text,
+            (continue_button.centerx - continue_text.get_width() //2,
+             continue_button.centery - continue_text.get_height() // 2)
+            )
+    elif game_state =="color":
+
+        message = title_font.render(
+            f"What color would you like your {selected_animal}?",
+            True, white
+        )
+        screen.blit(
+            message,
+            (400 - message.get_width() //2, 300)
+        )
+        
 
     pygame.display.flip()
 
