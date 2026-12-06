@@ -22,6 +22,15 @@ animal_buttons = {
 }
 
 selected_animal = None
+
+accessory_buttons = {
+    "Bow": pygame.Rect(100, 390, 260, 120),
+    "Hat": pygame.Rect(440, 390, 260, 120),
+    "Sweater": pygame.Rect(100, 550, 260, 120),
+    "Collar": pygame.Rect(440, 550, 260, 120)
+}
+
+selected_accessories = []
  
 running = True
 
@@ -64,7 +73,7 @@ while running:
     elif game_state == "accessories":
 
         message = title_font.render(
-            f"Any accrssories for your {selected_animal}?", True, white
+            f"Any accessories for your {selected_animal}?", True, white
         )
 
         screen.blit(
