@@ -51,15 +51,16 @@ while running:
             elif game_state == "accessories":
                 for accessory, button in accessory_buttons.items():
                     if button.collidepoint(event.pos):
+
                         if accessory in selected_accessories:
                             selected_accessories.remove(accessory)
-                
+
                         else:
-                            if accessory == "Bow":
-                            selected_accessories.remove("Hat") if "Hat" in selected_accessories else None
-                
-                            elif accessory == "Hat":
-                            selected_accessories.remove("Bow") if "Bow" in selected_accessories else None
+                            if accessory == "Bow" and "Hat" in selected_accessories:
+                                selected_accessories.remove("Hat")
+                            elif accessory == "Hat" and "Bow" in selected_accessories:
+                                selected_accessories.remove("Bow")
+
                             selected_accessories.append(accessory)
 
     screen.fill((black))
@@ -97,7 +98,24 @@ while running:
             (400 - message.get_width() // 2, 300)
         )
 
-    
+        for accessory, button in accessory_buttons.items():
+
+            if accessory in selected_accessories:
+                button_color = (150, 200, 150)
+            else:
+                button_color = white
+
+            pygame.draw.rect(
+                screen, button_color, button, border_radius = 35
+            )
+
+            text = button_font.render(accessory, True, black)
+
+            screen.blit(
+                text,
+                (button.centerx - text.get_width() // 2,
+                 button.centery - text.get_height() // 2)
+            )
 
     pygame.display.flip()
 
