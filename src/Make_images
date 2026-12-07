@@ -1,8 +1,6 @@
 from PIL import Image
 from pathlib import Path
 
-gif = Image.open("animals/cat/cat_bow.gif")
-
 colors = {
     "white": (255, 255, 255),
     "red": (255, 0, 0),
@@ -12,51 +10,74 @@ colors = {
     "purple": (160, 50, 200)
 }
 
-output_folder = Path("animals/cat/colored")
-output_folder.mkdir(parents=True, exist_ok=True)
+animals_folder = Path("animals")
 
-original_frames = []
-durations = []
+for animal_folder in animals_folder.iterdir():
 
-for frame in range(gif.n_frames):
-    gif.seek(frame)
+    if not animal_folder.is_dir():
+        continue
 
-    image = gif.convert("RGBA")
-    original_frames.append(image.copy())
 
-    durations.append(gif.info.get("duration", 100))
+    output_folder = animal_folder / "colored"
+    output_folder.mkdir(parents=True, exist_ok=True)
 
-for color_name, color in colors.items():
+    
+    for gif_path in animal_folder.glob("*.gif"):
 
-    colored_frames = []
+        
+        if gif_path.name == "cat_bow.gif":
+            continue
 
-    for frame_image in original_frames:
+        print(f"Processing: {gif_path}")
 
-        pixels = []
+        gif = Image.open(gif_path)
 
-        for r, g, b, a in frame_image.getdata():
+        original_frames = []
+        durations = []
 
-            if a == 0:
-                pixels.append((0, 0, 0, 0))
-            else:
-                pixels.append((color[0], color[1], color[2], a))
+        
+        for frame in range(gif.n_frames):
+            gif.seek(frame)
 
-        new_image = Image.new("RGBA", frame_image.size)
-        new_image.putdata(pixels)
+            image = gif.convert("RGBA")
+            original_frames.append(image.copy())
 
-        colored_frames.append(new_image)
+            durations.append(gif.info.get("duration", 100))
 
-    output_path = output_folder / f"cat_bow_{color_name}.gif"
+        
+        for color_name, color in colors.items():
 
-    colored_frames[0].save(
-        output_path,
-        save_all=True,
-        append_images=colored_frames[1:],
-        duration=durations,
-        loop=0,
-        disposal=2,
-        optimize=False
-    )
-    print(f"Created: {output_path}")
+            colored_frames = []
 
-print("All six colored GIFs are ready!")
+            for frame_image in original_frames:
+
+                pixels = []
+
+                for r, g, b, a in frame_image.getdata():
+
+                    if a == 0:
+                        pixels.append((0, 0, 0, 0))
+                    else:
+                        pixels.append((color[0], color[1], color[2], a))
+
+                new_image = Image.new("RGBA", frame_image.size)
+                new_image.putdata(pixels)
+
+                colored_frames.append(new_image)
+
+            
+            output_path = output_folder / f"{gif_path.stem}_{color_name}.gif"
+
+            colored_frames[0].save(
+                output_path,
+                save_all=True,
+                append_images=colored_frames[1:],
+                duration=durations,
+                loop=0,
+                disposal=2,
+                optimize=False
+            )
+
+            print(f"Created: {output_path}")
+
+print("All animal GIFs have been colored!")
