@@ -35,9 +35,6 @@ gif_finished = False
 
 def recolor_gif(color):
 
-    print("recolor worked")
-
-    
     colored_frames = []
 
     for frame_image in orginal_gif_frames:
