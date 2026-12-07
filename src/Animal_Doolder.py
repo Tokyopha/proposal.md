@@ -27,8 +27,6 @@ for frame in range(gif.n_frames):
     orginal_gif_frames.append(frame_image.copy())
     gif_durations.append(gif.info.get("duration", 100))
 
-gif_frames = []
-
 gif_index = 0
 gif_timer = 0
 gif_finished = False
@@ -97,6 +95,8 @@ animal_colors = {
     "Purple": (160, 50, 200)
 }
 
+gif_frames_by_color = {}
+
 selected_color = None
 
 clock = pygame.time.Clock()
@@ -138,6 +138,9 @@ while running:
                 for color, button in color_buttons.items():
                     if button.collidepoint(event.pos):
                         selected_color = animal_colors[color]
+
+                        if color not in gif_frames_by_color:
+                            gif_frames_by_color[color] = recolor_gif(selected_color)
 
                         if (selected_animal == "Cat"
                             and "Bow" in selected_accessories):
