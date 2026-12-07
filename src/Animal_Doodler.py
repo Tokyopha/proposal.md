@@ -37,6 +37,61 @@ def load_gif(filename):
         duration.append(gif.info.get("duration", 100))
 
     return frames, duration
+def draw_typewriter(text, font, y, elapsed, delay=0):
+
+    speed = 50
+
+    letters_shown = max(0, int((elapsed - delay) / speed))
+    letters_shown = min(letters_shown, len(text))
+
+    visible_text = text[:letters_shown]
+
+    rendered_text = font.render(visible_text, True, white)
+
+    screen.blit(
+        rendered_text,
+        (400 - rendered_text.get_width() // 2, y)
+    )
+
+    return letters_shown == len(text)
+
+def draw_fade_button(button, label, font, elapsed, delay,
+                     button_color, text_color, radius=35):
+
+    fade_duration = 250
+
+    fade_amount = (elapsed - delay) / fade_duration
+    fade_amount = max(0, min(1, fade_amount))
+
+    alpha = int(255 * fade_amount)
+
+    if alpha > 0:
+
+        button_surface = pygame.Surface(
+            button.size, pygame.SRCALPHA
+        )
+
+        pygame.draw.rect(
+            button_surface,
+            (*button_color, alpha),
+            button_surface.get_rect(),
+            border_radius=radius
+        )
+
+        text = font.render(label, True, text_color)
+        text.set_alpha(alpha)
+
+        button_surface.blit(
+            text,
+            (
+                button.centerx - button.x - text.get_width() // 2,
+                button.centery - button.y - text.get_height() // 2
+            )
+        )
+
+        screen.blit(button_surface, button.topleft)
+
+    return fade_amount >= 1
 
 gif = Image.open("animals/cat/cat_bow.gif")
 
@@ -135,6 +190,9 @@ selected_color = None
 
 clock = pygame.time.Clock()
 
+screen_animation_timer = 0
+previous_game_state = game_state
+
 running = True
 
 while running:
@@ -215,69 +273,66 @@ while running:
 
                 game_state = "animal"
 
+    if game_state != previous_game_state:
+        screen_animation_timer = 0
+        previous_game_state = game_state
+
+    screen_animation_timer += clock.get_time()
+
     screen.fill((black))
     pygame.draw.rect(screen, white, (40, 30, 720, 740), 3)
 
     if game_state == "animal":
-        title = title_font.render("Hello Friend!", True, white)
-        screen.blit(title,(400 - title.get_width() // 2, 180))
-
-        subtitle = title_font.render(
-            "What would you like to doodle?", True, white
+        draw_typewriter("Hello Friend!", title_font, 180, screen_animation_timer)
+        draw_typewriter(
+            "What would you like to doodle?", title_font, 240,
+            screen_animation_timer, delay = 700
         )
-        screen.blit(subtitle, (400 - subtitle.get_width() // 2, 240))
 
         for animal, button in animal_buttons.items():
-            pygame.draw.rect(
-                screen, white, button, border_radius = 35
-            )
-
-            text = button_font.render(animal, True, black)
-
-            screen.blit(
-                text,
-                (button.centerx - text.get_width() // 2,
-                 button.centery - text.get_height() // 2)
+            draw_fade_button(
+                button,
+                animal,
+                button_font,
+                screen_animation_timer,
+                1500 + (list(animal_buttons).index(animal) * 180),
+                white,
+                black
             )
     elif game_state == "accessories":
 
-        message = title_font.render(
-            f"Any accessories for your {selected_animal}?", True, white
+        draw_typewriter(
+            f"Any accessories for your {selected_animal}?", title_font,
+            240, screen_animation_timer
         )
 
-        screen.blit(
-            message,
-            (400 - message.get_width() // 2, 240)
-        )
-
-        for accessory, button in accessory_buttons.items():
+        for i, (accessory, button) in enumerate(accessory_buttons.items()):
 
             if accessory in selected_accessories:
                 button_color = (150, 200, 150)
             else:
                 button_color = white
 
-            pygame.draw.rect(
-                screen, button_color, button, border_radius = 35
+            draw_fade_button(
+                button,
+                accessory,
+                button_font,
+                screen_animation_timer,
+                1800 + (i * 180),
+                button_color,
+                black
             )
-
-            text = button_font.render(accessory, True, black)
-
-            screen.blit(
-                text,
-                (button.centerx - text.get_width() // 2,
-                 button.centery - text.get_height() // 2)
-            )
-        pygame.draw.rect(
-            screen, white, continue_button, border_radius = 25
+        draw_fade_button(
+            continue_button,
+            "Continue",
+            button_font,
+            screen_animation_timer,
+            1800 + (len(accessory_buttons) * 180),
+            white,
+            black,
+            radius = 25
         )
-
-        continue_text = pygame.font.SysFont("comicsansms", 26).render ("Continue", True, black)
-        screen.blit(
-            continue_text,
-            (continue_button.centerx - continue_text.get_width() //2,
-             continue_button.centery - continue_text.get_height() // 2)
-            )
+        
     elif game_state =="color":
         if not color_animation_started:
             color_text_timer = 0
@@ -288,79 +343,9 @@ while running:
 
         dt = clock.get_time()
 
-        full_message = f"What color would you like your {selected_animal}?"
-        if not color_typing_done:
-            color_text_timer += dt
-
-            letters_shown = int(color_text_timer / 50)
-
-            if letters_shown >= len(full_message):
-                letters_shown = len(full_message)
-                color_typing_done = True
-
-        else:
-            letters_shown = len(full_message)
-            color_button_timer += dt
-
-        visible_message = full_message[:letters_shown]
-
-        message = small_title_font.render(
-            visible_message, True, white
-        )
-
-        screen.blit(
-            message,
-            (400 - message.get_width() // 2, 260)
-        )
-
-        if color_typing_done:
-            for i, (color, button) in enumerate(color_buttons.items()):
-                fade_delay = i * 180
-                fade_duration = 250
-
-                fade_amount = (
-                    color_button_timer - fade_delay
-                ) / fade_duration
-
-                fade_amount = max(0, min(1,fade_amount))
-
-                alpha = int(255 * fade_amount)
-
-                if alpha > 0:
-                    button_surface = pygame.Surface(
-                        button.size, pygame.SRCALPHA
-                    )
-
-                    pygame.draw.rect(
-                        button_surface,
-                        (255, 255, 255, alpha),
-                        button_surface.get_rect(),
-                        border_radius = 35
-                    )
-
-                    if color == "White":
-                        text_color = black
-                    else:
-                        text_color = animal_colors[color]
-
-                    text = button_font.render(
-                        color, True, text_color
-                    )
-                    text.set_alpha(alpha)
-
-                    button_surface.blit(
-                        text,
-                        (
-                            button.centerx - button.x - text.get_width() // 2,
-                            button.centery - button.y - text.get_height() // 2
+        draw_typewriter (f"What color would you like your {selected_animal}?",
+                         small_title_font, 260, screen_animation_timer
                         )
-                    )
-
-                    screen.blit(button_surface, button.topleft)
-            color_buttons_ready = (
-                color_button_timer >= (len(color_buttons) -1 ) * 180 + 250
-            )
-
 
     elif game_state == "drawing":
         if not gif_finished:
