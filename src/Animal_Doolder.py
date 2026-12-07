@@ -33,6 +33,27 @@ accessory_buttons = {
 selected_accessories = []
 
 continue_button = pygame.Rect(310, 700, 180, 50)
+
+color_buttons = {
+    "White": pygame.Rect(100, 350, 260, 100),
+    "Red": pygame.Rect(440, 350, 260, 100),
+    "Yellow": pygame.Rect(100, 470, 260, 100),
+    "Blue": pygame.Rect(440, 470, 260, 100),
+    "Green": pygame.Rect(100, 590, 260, 100),
+    "Purple": pygame.Rect(440, 590, 260, 100)
+}
+
+animal_colors = {
+    "White": (255, 255, 255),
+    "Red": (255, 0, 0),
+    "Yellow": (255, 255, 0),
+    "Blue": (0, 100, 255),
+    "Green": (0, 200, 0),
+    "Purple": (160, 50, 200)
+}
+
+selected_color = None
+
 running = True
 
 while running:
@@ -66,6 +87,11 @@ while running:
                                 selected_accessories.remove("Bow")
 
                             selected_accessories.append(accessory)
+            elif game_state == "color":
+                for color, button in color_buttons.items():
+                    if button.collidepoint(event.pos):
+                        selected_color = animal_colors[color]
+                        game_state = "drawing"
 
     screen.fill((black))
     pygame.draw.rect(screen, white, (40, 30, 720, 740), 3)
@@ -140,6 +166,22 @@ while running:
             message,
             (400 - message.get_width() //2, 300)
         )
+
+        for color, button in color_buttons.items():
+
+            button_color = animal_colors[color]
+
+            pygame.draw.rect(
+                screen, button_color, button, border_radius = 35
+            )
+
+            text = button_font.render(color, True, black)
+
+            screen.blit(
+                text,
+                (button.centerx - text.get_width() // 2,
+                button.centery - text.get_height() // 2)
+            )
         
 
     pygame.display.flip()
