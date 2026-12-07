@@ -100,32 +100,6 @@ def main():
     gif_timer = 0
     gif_finished = False
 
-    def recolor_gif(color):
-
-        colored_frames = []
-
-        for frame_image in orginal_gif_frames:
-            pixels = []
-            for r, g, b, a in frame_image.getdata():
-                if a== 0:
-                    pixels.append((0, 0, 0, 0))
-                else:
-                    pixels.append((color[0], color[1], color[2], a))
-
-            recolored_image = Image.new("RGBA", frame_image.size)
-            recolored_image.putdata(pixels)
-
-            frame_surface = pygame.image.frombytes(
-                recolored_image.tobytes(),
-                recolored_image.size,
-                "RGBA"
-            )
-
-            colored_frames.append(frame_surface)
-        return colored_frames
-
-    game_state = "animal"
-
     animal_buttons = {
         "Cat": pygame.Rect(100, 390, 260, 120),
         "Dog": pygame.Rect(440, 390, 260, 120),
