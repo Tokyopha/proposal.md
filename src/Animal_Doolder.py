@@ -1,4 +1,5 @@
 import pygame
+from PIL import Image
 
 pygame.init()
 
