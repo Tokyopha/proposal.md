@@ -13,6 +13,30 @@ white = (255, 255, 255)
 title_font = pygame.font.SysFont("comicsansms", 42)
 button_font = pygame.font.SysFont("comicsansms", 36)
 
+gif = Image.open("animals/cat/cat_bow.gif")
+
+gif_frames = []
+gif_durations =  []
+
+for frame in range(gif.n_frames):
+    gif.seek(frame)
+
+    frame_image = gif.convert("RGBA")
+    frame_image = frame_image.resize((720, 740))
+
+    frame_surface = pygame.image.fromstring(
+        frame_image.tobytes(),
+        frame_image.size,
+        "RGBA"
+    )
+
+    gif_frames.append((frame_surface))
+    gif_durations.append(gif.info.get("duration", 100))
+
+gif_index = 0
+gif_timer = 0
+gif_finished = False
+
 game_state = "animal"
 
 animal_buttons = {
@@ -55,6 +79,8 @@ animal_colors = {
 
 selected_color = None
 
+clock = pygame.time.Clock()
+
 running = True
 
 while running:
@@ -92,6 +118,15 @@ while running:
                 for color, button in color_buttons.items():
                     if button.collidepoint(event.pos):
                         selected_color = animal_colors[color]
+
+                        if (selected_animal == "Cat"
+                            and "Bow" in selected_accessories
+                            and color == "Red"):
+
+                            gif_index = 0
+                            gif_timer = 0
+                            gif_finished = False
+
                         game_state = "drawing"
 
     screen.fill((black))
@@ -186,7 +221,20 @@ while running:
                 (button.centerx - text.get_width() // 2,
                 button.centery - text.get_height() // 2)
             )
-        
+    elif game_state == "drawing":
+        if not gif_finished:
+            gif_timer += clock.get_time()
+
+            if gif_timer >= gif_durations[gif_index]:
+                gif_timer = 0
+
+                if gif_index < len(gif_frames) - 1:
+                    gif_index += 1
+                else:
+                    gif_finished = True
+            screen.blit(gif_frames[gif_index], (40,30))
+
+    clock.tick(60)
 
     pygame.display.flip()
 
