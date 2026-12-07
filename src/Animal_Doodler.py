@@ -177,13 +177,6 @@ animal_colors = {
     "Purple": (160, 50, 200)
 }
 
-color_animation_started = False
-color_text_timer = 0
-color_button_timer = 0
-
-color_typing_done = False
-color_buttons_ready = False
-
 gif_frames_by_color = {}
 
 selected_color = None
@@ -228,7 +221,7 @@ while running:
                             selected_accessories.append(accessory)
             elif game_state == "color":
                 for color, button in color_buttons.items():
-                    if color_buttons_ready and button.collidepoint(event.pos):
+                    if screen_animation_timer >= 3430 and button.collidepoint(event.pos):
 
                         selected_color = color
 
@@ -332,20 +325,28 @@ while running:
             black,
             radius = 25
         )
-        
+
     elif game_state =="color":
-        if not color_animation_started:
-            color_text_timer = 0
-            color_button_timer = 0
-            color_typing_done = False
-            color_buttons_ready = False
-            color_animation_started = True
-
-        dt = clock.get_time()
-
         draw_typewriter (f"What color would you like your {selected_animal}?",
-                         small_title_font, 260, screen_animation_timer
+                         small_title_font, 260,
+                         screen_animation_timer
                         )
+        for i, (color, button) in enumerate(color_buttons.items()):
+
+            if color == "White":
+                text_color = black
+            else:
+                text_color = animal_colors[color]
+
+            draw_fade_button(
+                button,
+                color,
+                button_font,
+                screen_animation_timer,
+                2100 + (i * 180),
+                white,
+                text_color
+            )
 
     elif game_state == "drawing":
         if not gif_finished:
