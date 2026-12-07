@@ -15,6 +15,8 @@ button_font = pygame.font.SysFont("comicsansms", 36)
 
 def load_gif(filename):
 
+    gif = Image.open(filename)
+
     frames = []
     duration = []
 
@@ -161,18 +163,16 @@ while running:
             elif game_state == "color":
                 for color, button in color_buttons.items():
                     if button.collidepoint(event.pos):
-                        selected_color = animal_colors[color]
+
+                        selected_color = color
 
                         gif_frames, gif_durations = load_gif(
                             f"animals/cat/colored/cat_bow_{color.lower()}.gif"
                         )
 
-                        if (selected_animal == "Cat"
-                            and "Bow" in selected_accessories):
-
-                            gif_index = 0
-                            gif_timer = 0
-                            gif_finished = False
+                        gif_index = 0
+                        gif_timer = 0
+                        gif_finished = False
 
                         game_state = "drawing"
 
