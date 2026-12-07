@@ -15,7 +15,7 @@ button_font = pygame.font.SysFont("comicsansms", 36)
 
 gif = Image.open("animals/cat/cat_bow.gif")
 
-gif_frames = []
+orginal_gif_frames = []
 gif_durations =  []
 
 for frame in range(gif.n_frames):
@@ -24,18 +24,41 @@ for frame in range(gif.n_frames):
     frame_image = gif.convert("RGBA")
     frame_image = frame_image.resize((640, 660))
 
-    frame_surface = pygame.image.fromstring(
-        frame_image.tobytes(),
-        frame_image.size,
-        "RGBA"
-    )
-
-    gif_frames.append((frame_surface))
+    orginal_gif_frames.append(frame_image.copy())
     gif_durations.append(gif.info.get("duration", 100))
+
+gif_frames = []
 
 gif_index = 0
 gif_timer = 0
 gif_finished = False
+
+def recolor_gif(color):
+
+    print("recolor worked")
+
+    
+    colored_frames = []
+
+    for frame_image in orginal_gif_frames:
+        pixels = []
+        for r, g, b, a in frame_image.getdata():
+            if a== 0:
+                pixels.append((0, 0, 0, 0))
+            else:
+                pixels.append((color[0], color[1], color[2], a))
+
+        recolored_image = Image.new("RGBA", frame_image.size)
+        recolored_image.putdata(pixels)
+
+        frame_surface = pygame.image.frombytes(
+            recolored_image.tobytes(),
+            recolored_image.size,
+            "RGBA"
+        )
+
+        colored_frames.append(frame_surface)
+    return colored_frames
 
 game_state = "animal"
 
@@ -120,8 +143,13 @@ while running:
                         selected_color = animal_colors[color]
 
                         if (selected_animal == "Cat"
-                            and "Bow" in selected_accessories
-                            and color == "Red"):
+                            and "Bow" in selected_accessories):
+
+                            gif_frames = recolor_gif(selected_color)
+
+                            print("Selected color:", selected_color)
+                            print("GIF frames recolored:", len(gif_frames))
+
 
                             gif_index = 0
                             gif_timer = 0
