@@ -327,14 +327,18 @@ while running:
         )
 
     elif game_state =="color":
+
         draw_typewriter (f"What color would you like your {selected_animal.lower()}?",
                          small_title_font, 260,
                          screen_animation_timer
                         )
+        
         for i, (color, button) in enumerate(color_buttons.items()):
 
             if color == "White":
                 text_color = black
+            elif color == "Yellow":
+                text_color = (200, 150, 0)
             else:
                 text_color = animal_colors[color]
 
