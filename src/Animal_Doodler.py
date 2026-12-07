@@ -295,7 +295,7 @@ while running:
     elif game_state == "accessories":
 
         draw_typewriter(
-            f"Any accessories for your {selected_animal}?", title_font,
+            f"Any accessories for your {selected_animal.lower()}?", title_font,
             240, screen_animation_timer
         )
 
@@ -327,7 +327,7 @@ while running:
         )
 
     elif game_state =="color":
-        draw_typewriter (f"What color would you like your {selected_animal}?",
+        draw_typewriter (f"What color would you like your {selected_animal.lower()}?",
                          small_title_font, 260,
                          screen_animation_timer
                         )
