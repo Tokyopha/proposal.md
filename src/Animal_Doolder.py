@@ -169,13 +169,16 @@ while running:
 
         for color, button in color_buttons.items():
 
-            button_color = animal_colors[color]
-
             pygame.draw.rect(
-                screen, button_color, button, border_radius = 35
+                screen, white, button, border_radius = 35
             )
 
-            text = button_font.render(color, True, black)
+            if color == "White":
+                text_color = black
+            else:
+                text_color = animal_colors[color]
+
+            text = button_font.render(color, True, text_color) 
 
             screen.blit(
                 text,
