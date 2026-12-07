@@ -35,12 +35,12 @@ selected_accessories = []
 continue_button = pygame.Rect(310, 700, 180, 50)
 
 color_buttons = {
-    "White": pygame.Rect(100, 350, 260, 100),
-    "Red": pygame.Rect(440, 350, 260, 100),
-    "Yellow": pygame.Rect(100, 470, 260, 100),
-    "Blue": pygame.Rect(440, 470, 260, 100),
-    "Green": pygame.Rect(100, 590, 260, 100),
-    "Purple": pygame.Rect(440, 590, 260, 100)
+    "White": pygame.Rect(150, 370, 210, 80),
+    "Red": pygame.Rect(440, 370, 210, 80),
+    "Yellow": pygame.Rect(150, 480, 210, 80),
+    "Blue": pygame.Rect(440, 480, 210, 80),
+    "Green": pygame.Rect(150, 590, 210, 80),
+    "Purple": pygame.Rect(440, 590, 210, 80)
 }
 
 animal_colors = {
