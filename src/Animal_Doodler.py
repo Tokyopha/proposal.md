@@ -166,9 +166,20 @@ while running:
 
                         selected_color = color
 
-                        gif_frames, gif_durations = load_gif(
-                            f"animals/cat/colored/cat_bow_{color.lower()}.gif"
+                        animal_name = selected_animal.lower()
+
+                        acessory_name = "_".join(
+                            accessory.lower() for accessory in selected_accessories
                         )
+
+                        if acessory_name:
+                            gif_name = f"{animal_name}_{color.lower()}.gif"
+                        else:
+                            gif_name = f"{animal_name}_{color.lower()}.gif"
+
+                        gif_path = f"animals/{animal_name}/colored/{gif_name}"
+
+                        gif_frames, gif_durations = load_gif(gif_path)
 
                         gif_index = 0
                         gif_timer = 0
