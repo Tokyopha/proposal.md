@@ -147,10 +147,6 @@ while running:
 
                             gif_frames = recolor_gif(selected_color)
 
-                            print("Selected color:", selected_color)
-                            print("GIF frames recolored:", len(gif_frames))
-
-
                             gif_index = 0
                             gif_timer = 0
                             gif_finished = False
