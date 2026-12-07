@@ -22,7 +22,7 @@ for frame in range(gif.n_frames):
     gif.seek(frame)
 
     frame_image = gif.convert("RGBA")
-    frame_image = frame_image.resize((720, 740))
+    frame_image = frame_image.resize((640, 660))
 
     frame_surface = pygame.image.fromstring(
         frame_image.tobytes(),
@@ -129,6 +129,17 @@ while running:
 
                         game_state = "drawing"
 
+            elif game_state == "drawing":
+                selected_animal = None
+                selected_accessories = []
+                selected_color = None
+
+                gif_index = 0
+                gif_timer = 0
+                gif_finished = False
+
+                game_state = "animal"
+
     screen.fill((black))
     pygame.draw.rect(screen, white, (40, 30, 720, 740), 3)
 
@@ -232,7 +243,7 @@ while running:
                     gif_index += 1
                 else:
                     gif_finished = True
-            screen.blit(gif_frames[gif_index], (40,30))
+        screen.blit(gif_frames[gif_index], (80,70))
 
     clock.tick(60)
 
