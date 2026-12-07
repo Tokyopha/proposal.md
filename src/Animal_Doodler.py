@@ -168,12 +168,19 @@ while running:
 
                         animal_name = selected_animal.lower()
 
-                        acessory_name = "_".join(
-                            accessory.lower() for accessory in selected_accessories
+                        accessory_order = ["bow","hat","sweater","collar"]
+                    
+                        selected_acessory_names = [
+                        accessory.lower() for accessory in selected_accessories
+                        ]
+                    
+                        accessory_name = "_".join(
+                            accessory for accessory in accessory_order
+                            if accessory in selected_acessory_names
                         )
 
-                        if acessory_name:
-                            gif_name = f"{animal_name}_{color.lower()}.gif"
+                        if accessory_name:
+                            gif_name = f"{animal_name}_{accessory_name}_{color.lower()}.gif"
                         else:
                             gif_name = f"{animal_name}_{color.lower()}.gif"
 
