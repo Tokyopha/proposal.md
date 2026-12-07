@@ -13,6 +13,28 @@ white = (255, 255, 255)
 title_font = pygame.font.SysFont("comicsansms", 42)
 button_font = pygame.font.SysFont("comicsansms", 36)
 
+def load_gif(filename):
+
+    frames = []
+    duration = []
+
+    for frame in range(gif.n_frames):
+        gif.seek(frame)
+
+        frame_image = gif.convert("RGBA")
+        frame_image = frame_image.resize((640, 660))
+
+        frame_surface = pygame.image.frombytes(
+            frame_image.tobytes(),
+            frame_image.size,
+            "RGBA"
+        )
+
+        frames.append(frame_surface)
+        duration.append(gif.info.get("duration", 100))
+
+    return frames, duration
+
 gif = Image.open("animals/cat/cat_bow.gif")
 
 orginal_gif_frames = []
@@ -27,6 +49,8 @@ for frame in range(gif.n_frames):
     orginal_gif_frames.append(frame_image.copy())
     gif_durations.append(gif.info.get("duration", 100))
 
+gif_frames = []
+gif_durations = []
 gif_index = 0
 gif_timer = 0
 gif_finished = False
@@ -139,13 +163,12 @@ while running:
                     if button.collidepoint(event.pos):
                         selected_color = animal_colors[color]
 
-                        if color not in gif_frames_by_color:
-                            gif_frames_by_color[color] = recolor_gif(selected_color)
+                        gif_frames, gif_durations = load_gif(
+                            f"animals/cat/colored/cat_bow_{color.lower()}.gif"
+                        )
 
                         if (selected_animal == "Cat"
                             and "Bow" in selected_accessories):
-
-                            gif_frames = recolor_gif(selected_color)
 
                             gif_index = 0
                             gif_timer = 0

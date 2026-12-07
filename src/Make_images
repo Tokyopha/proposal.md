@@ -1,0 +1,62 @@
+from PIL import Image
+from pathlib import Path
+
+gif = Image.open("animals/cat/cat_bow.gif")
+
+colors = {
+    "white": (255, 255, 255),
+    "red": (255, 0, 0),
+    "yellow": (255, 255, 0),
+    "blue": (0, 100, 255),
+    "green": (0, 200, 0),
+    "purple": (160, 50, 200)
+}
+
+output_folder = Path("animals/cat/colored")
+output_folder.mkdir(parents=True, exist_ok=True)
+
+original_frames = []
+durations = []
+
+for frame in range(gif.n_frames):
+    gif.seek(frame)
+
+    image = gif.convert("RGBA")
+    original_frames.append(image.copy())
+
+    durations.append(gif.info.get("duration", 100))
+
+for color_name, color in colors.items():
+
+    colored_frames = []
+
+    for frame_image in original_frames:
+
+        pixels = []
+
+        for r, g, b, a in frame_image.getdata():
+
+            if a == 0:
+                pixels.append((0, 0, 0, 0))
+            else:
+                pixels.append((color[0], color[1], color[2], a))
+
+        new_image = Image.new("RGBA", frame_image.size)
+        new_image.putdata(pixels)
+
+        colored_frames.append(new_image)
+
+    output_path = output_folder / f"cat_bow_{color_name}.gif"
+
+    colored_frames[0].save(
+        output_path,
+        save_all=True,
+        append_images=colored_frames[1:],
+        duration=durations,
+        loop=0,
+        disposal=2,
+        optimize=False
+    )
+    print(f"Created: {output_path}")
+
+print("All six colored GIFs are ready!")
