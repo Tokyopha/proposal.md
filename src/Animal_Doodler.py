@@ -100,6 +100,15 @@ def main():
     gif_timer = 0
     gif_finished = False
 
+    game_state = "animal"
+
+    selected_animal = None
+    selected_accessories = []
+    selected_color = None
+
+    screen_animation_timer = 0
+    previous_game_state = game_state
+
     animal_buttons = {
         "Cat": pygame.Rect(100, 390, 260, 120),
         "Dog": pygame.Rect(440, 390, 260, 120),
