@@ -1,11 +1,9 @@
 ## Doodle Pets
 
 ## Demo
-
-Video Url here
+<https://youtu.be/j1DovCb3EqE>
 
 ## Github Repository
-
 <https://github.com/Tokyopha/proposal.md.git>
 
 ## Description
@@ -19,3 +17,11 @@ Video Url here
     the best part is, if you click again you can do it all over again! 
 
     Doodle Pets has 288 possibilites with all of the different color and accessory options, making it a fun experience for everyone!
+
+    All of the assets are hand-drawn, however I am not familiar with pixel art so I did trace over pre-existing assets in order to make
+    Doodle Pets look as clean as I could so here are credits to the images.
+
+    Cat: <https://www.istockphoto.com/vector/cat-of-pixel-art-character-vector-gm2210246060-627307631>
+    Bunny: <https://www.pinterest.com/pin/1266706137049832/>
+    Dog: <https://stock.adobe.com/search?k=pixel+dog&asset_id=531044703>
+    Fish: <https://www.instagram.com/p/DUgh6qckTap/?img_index=3>
